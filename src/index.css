@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 228 14% 8%;
+    --foreground: 210 20% 92%;
+
+    --card: 225 14% 11%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 225 14% 11%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 171 80% 50%;
+    --primary-foreground: 228 14% 8%;
+
+    --secondary: 260 60% 58%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 225 12% 16%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 171 40% 14%;
+    --accent-foreground: 171 80% 60%;
+
+    --destructive: 0 72% 56%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 225 12% 18%;
+    --input: 225 12% 18%;
+    --ring: 171 80% 50%;
+
+    --radius: 0.75rem;
+
+    --success: 152 60% 42%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 228 14% 8%;
+
+    --glow-primary: 0 0% 0% / 0;
+    --gradient-hero: linear-gradient(135deg, hsl(171 80% 50% / 0.12), hsl(260 60% 58% / 0.08), transparent);
+
+    --sidebar-background: 228 14% 10%;
+    --sidebar-foreground: 210 20% 92%;
+    --sidebar-primary: 171 80% 50%;
+    --sidebar-primary-foreground: 228 14% 8%;
+    --sidebar-accent: 225 12% 16%;
+    --sidebar-accent-foreground: 210 20% 92%;
+    --sidebar-border: 225 12% 18%;
+    --sidebar-ring: 171 80% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/60 backdrop-blur-xl border border-border/50;
+  }
+  .glow-primary {
+    box-shadow: 0 0 30px hsl(171 80% 50% / 0.15), 0 0 60px hsl(171 80% 50% / 0.05);
+  }
+  .glow-sm {
+    box-shadow: 0 0 15px hsl(171 80% 50% / 0.1);
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[hsl(171,80%,50%)] to-[hsl(260,60%,58%)];
+  }
+}
